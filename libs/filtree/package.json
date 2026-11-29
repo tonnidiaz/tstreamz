@@ -17,8 +17,8 @@
     },
     "dependencies": {
         "@libs/ui-shad": "*",
-        "@nuxt/ui": "npm:^3.2.0",
-        "lucide-vue-next": "npm:^0.540.0",
+        "@nuxt/ui": "^4.13.1",
+        "lucide-vue-next": "^1.0.0",
         "vue": "^3.5.18"
     },
     "devDependencies": {
