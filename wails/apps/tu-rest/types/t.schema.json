@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "Car": {
+      "additionalProperties": false,
+      "properties": {
+        "make": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "speed": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "make",
+        "model",
+        "speed"
+      ],
+      "type": "object"
+    },
+    "User": {
+      "additionalProperties": false,
+      "properties": {
+        "cars": {
+          "items": {
+            "$ref": "#/definitions/Car"
+          },
+          "type": "array"
+        },
+        "companyId": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "username",
+        "cars"
+      ],
+      "type": "object"
+    }
+  }
+}
+

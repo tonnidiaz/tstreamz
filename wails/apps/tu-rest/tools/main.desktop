@@ -1,0 +1,9 @@
+[Desktop Entry]
+# Categories=AudioVideo;Audio;Video;Player;TV;
+Exec=/usr/bin/tu-rest %u
+Name=Tu rest
+Terminal=false
+Type=Application
+# MimeType=video/mp4v-es;video/mp4;
+# Keywords=mpv;media;player;video;audio;tv;
+Icon=/usr/share/icons/hicolor/scalable/apps/tu-rest.png

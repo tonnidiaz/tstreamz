@@ -1,0 +1,20 @@
+{
+  "$schema": "https://shadcn-vue.com/schema.json",
+  "style": "default",
+  "typescript": true,
+  "tailwind": {
+    "config": "tailwind.config.mjs",
+    "css": "src/styles/tw.css",
+    "baseColor": "neutral",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "aliases": {
+    "components": "@ui-shad/components",
+    "composables": "@ui-shad/composables",
+    "utils": "@ui-shad/lib/utils",
+    "ui": "@ui-shad/components/ui",
+    "lib": "@ui-shad/lib"
+  },
+  "iconLibrary": "lucide"
+}

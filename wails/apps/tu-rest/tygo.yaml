@@ -1,0 +1,6 @@
+packages:
+  - path: "tu-rest/src/types"
+    output_path: "frontend/src/types/go"  # where TS file should go
+    type_mappings:
+      time.Time: "string /* RFC3339 */"
+      uuid.UUID: "string /* uuid */"

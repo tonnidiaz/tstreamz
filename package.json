@@ -1,0 +1,14 @@
+{
+  "name": "yarn-wp",
+  "packageManager": "yarn@4.11.0",
+  "workspaces": [
+    "apps/*",
+    "bots/*",
+    "libs/*",
+    "tauri/apps/*",
+    "ionic/apps/*",
+    "electron/apps/*",
+    "electron/apps/*/*",
+    "wails/apps/*/*"
+  ]
+}

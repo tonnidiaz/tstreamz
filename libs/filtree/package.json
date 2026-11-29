@@ -1,0 +1,33 @@
+{
+    "name": "@libs/ftree",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "main": "./src",
+    "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+    },
+    "scripts": {
+        "dev": "vite",
+        "build": "run-p type-check \"build-only {@}\" --",
+        "preview": "vite preview",
+        "build-only": "vite build",
+        "build:ssr": "vite build --ssr",
+        "type-check": "vue-tsc --build"
+    },
+    "dependencies": {
+        "@libs/ui-shad": "workspace:^",
+        "@nuxt/ui": "npm:^3.2.0",
+        "lucide-vue-next": "npm:^0.540.0",
+        "vue": "^3.5.18"
+    },
+    "devDependencies": {
+        "@tsconfig/node22": "^22.0.2",
+        "@types/node": "^22.16.5",
+        "@vitejs/plugin-vue": "^6.0.1",
+        "@vue/tsconfig": "^0.7.0",
+        "npm-run-all2": "^8.0.4",
+        "typescript": "~5.8.0",
+        "vue-tsc": "^3.0.4"
+    }
+}

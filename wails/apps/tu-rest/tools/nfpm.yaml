@@ -1,0 +1,30 @@
+name: "tu-rest"
+arch: "amd64"
+platform: "linux"
+version: "1.0.0"
+section: "default"
+priority: "extra"
+maintainer: "Tunedstreamz <tunedstreamz@gmail.com>"
+description: "A video player & editor from Tu"
+vendor: "Tonni Diaz"
+homepage: "http://tu.com"
+license: "MIT"
+contents:
+- src: ../build/bin/tu-rest
+  dst: /usr/bin/tu-rest
+- src: ./main.desktop
+  dst: /usr/share/applications/tu-rest.desktop
+# - src: ./main.mimes.xml
+# dst: /usr/share/mime/packages/application-x-wails.xml
+# - src: ./main.mimes.xml
+#   dst: /usr/share/mime/packages/tu-rest-mimes.xml
+- src: ../frontend/public/icon.png
+  dst: /usr/share/icons/hicolor/scalable/apps/tu-rest.png
+# - src: ../wailsFileIcon.svg
+# dst: /usr/share/icons/hicolor/scalable/mimetypes/application-x-
+# wails.svg
+# - src: ../testFileIcon.svg
+# dst: /usr/share/icons/hicolor/scalable/mimetypes/application-x-
+scripts:
+  postinstall: ./post-install.sh
+  postremove: ./post-remove.sh

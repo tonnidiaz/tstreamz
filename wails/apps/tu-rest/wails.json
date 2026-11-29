@@ -1,0 +1,13 @@
+{
+  "$schema": "./wails-schema.json",
+  "name": "tu-rest",
+  "outputfilename": "tu-rest",
+  "frontend:install": "yarn install",
+  "frontend:build": "yarn build",
+  "frontend:dev:watcher": "",
+  "frontend:dev:serverUrl": "http://localhost:1420/",
+  "author": {
+    "name": "tonnidiaz",
+    "email": "tonnidiazed@gmail.com"
+  }
+}

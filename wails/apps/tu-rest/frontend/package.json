@@ -1,0 +1,37 @@
+{
+    "name": "@wails/tu-rest",
+    "private": true,
+    "version": "0.0.0",
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "vue-tsc --noEmit && vite build",
+        "preview": "vite preview"
+    },
+    "dependencies": {
+        "@codemirror/lang-json": "npm:^6.0.2",
+        "@codemirror/theme-one-dark": "npm:^6.0.0",
+        "@libs/ftree": "workspace:^",
+        "@libs/ui-shad": "workspace:^",
+        "axios": "npm:1.11.0",
+        "codemirror": "^6.0.2",
+        "lodash": "npm:^4.17.15",
+        "lucide-vue-next": "npm:^0.540.0",
+        "pinia": "^3.0.3",
+        "vue": "^3.5.17",
+        "vue-codemirror6": "npm:^1.3.22",
+        "vue-router": "^4.5.1"
+    },
+    "devDependencies": {
+        "@types/lodash": "^4.17.20",
+        "@vitejs/plugin-vue": "^5.2.1",
+        "autoprefixer": "^10.4.21",
+        "postcss": "^8.5.6",
+        "sass-embedded": "^1.92.1",
+        "tailwindcss": "3",
+        "typescript": "~5.6.2",
+        "vite": "^6.0.3",
+        "vite-tsconfig-paths": "npm:^5.1.4",
+        "vue-tsc": "^2.1.10"
+    }
+}
