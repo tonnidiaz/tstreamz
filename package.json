@@ -1,5 +1,6 @@
 {
   "name": "yarn-wp",
+  "private": true,
   "packageManager": "yarn@4.11.0",
   "workspaces": [
     "apps/*",
