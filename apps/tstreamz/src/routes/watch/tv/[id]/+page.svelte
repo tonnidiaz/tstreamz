@@ -46,7 +46,7 @@
         return [`https://www.2embed.cc/embedtv/${movieId}&s=${s}&e=${e}`, `https://vidsrcme.ru/embed/tv?tmdb=${movieId}&season=${s}&episode=${e}`,`https://vidsrc.sh/embed/tv?tmdb=${movieId}&season=${s}&episode=${e}`];
     };
     const embedUrls = (i: number = 3) => {
-        return servers()[i];
+        return servers()[i]
     };
 
     const getEps = async (id: any, s: string) => {
