@@ -11,8 +11,8 @@
     "dependencies": {
         "@codemirror/lang-json": "npm:^6.0.2",
         "@codemirror/theme-one-dark": "npm:^6.0.0",
-        "@libs/ftree": "workspace:^",
-        "@libs/ui-shad": "workspace:^",
+        "@libs/ftree": "*",
+        "@libs/ui-shad": "*",
         "axios": "npm:1.11.0",
         "codemirror": "^6.0.2",
         "lodash": "npm:^4.17.15",

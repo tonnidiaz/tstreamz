@@ -1134,11 +1134,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@libs/ftree@workspace:^, @libs/ftree@workspace:libs/filtree":
+"@libs/ftree@npm:*, @libs/ftree@workspace:libs/filtree":
   version: 0.0.0-use.local
   resolution: "@libs/ftree@workspace:libs/filtree"
   dependencies:
-    "@libs/ui-shad": "workspace:^"
+    "@libs/ui-shad": "npm:*"
     "@nuxt/ui": "npm:^3.2.0"
     "@tsconfig/node22": "npm:^22.0.2"
     "@types/node": "npm:^22.16.5"
@@ -1152,7 +1152,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@libs/ui-shad@workspace:^, @libs/ui-shad@workspace:libs/ui-shad":
+"@libs/ui-shad@npm:*, @libs/ui-shad@workspace:libs/ui-shad":
   version: 0.0.0-use.local
   resolution: "@libs/ui-shad@workspace:libs/ui-shad"
   dependencies:
@@ -4231,8 +4231,8 @@ __metadata:
   dependencies:
     "@codemirror/lang-json": "npm:^6.0.2"
     "@codemirror/theme-one-dark": "npm:^6.0.0"
-    "@libs/ftree": "workspace:^"
-    "@libs/ui-shad": "workspace:^"
+    "@libs/ftree": "npm:*"
+    "@libs/ui-shad": "npm:*"
     "@types/lodash": "npm:^4.17.20"
     "@vitejs/plugin-vue": "npm:^5.2.1"
     autoprefixer: "npm:^10.4.21"
