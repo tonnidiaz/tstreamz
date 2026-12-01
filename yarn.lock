@@ -1876,7 +1876,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@repo/ui-sv@workspace:^, @repo/ui-sv@workspace:apps/ui-sv":
+"@repo/ui-sv@npm:*, @repo/ui-sv@workspace:apps/ui-sv":
   version: 0.0.0-use.local
   resolution: "@repo/ui-sv@workspace:apps/ui-sv"
   dependencies:
@@ -12256,7 +12256,7 @@ __metadata:
     "@material-design-icons/font": "npm:^0.14.13"
     "@repo/common": "npm:^1.0.0"
     "@repo/ui": "npm:*"
-    "@repo/ui-sv": "workspace:^"
+    "@repo/ui-sv": "npm:*"
     "@sveltejs/adapter-vercel": "npm:^5"
     "@sveltejs/kit": "npm:^2.0.0"
     "@sveltejs/vite-plugin-svelte": "npm:^4.0.0"

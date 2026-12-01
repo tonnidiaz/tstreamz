@@ -1,5 +1,7 @@
 {
     "name": "@repo/ui-sv",
+    "private": true,
+    "version": "0.0.0",
     "type": "module",
     "devDependencies": {
         "@sveltejs/adapter-auto": "^3.3.1",
