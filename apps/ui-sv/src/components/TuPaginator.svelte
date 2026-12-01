@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { type HTMLAttributes } from "svelte/elements";
+    import type {  HTMLAttributes } from "svelte/elements";
 
 
     interface IProps extends HTMLAttributes<any>{page: number; total: number; onPrev?: (page: number)=>any; onNext?: (page: number)=> any}

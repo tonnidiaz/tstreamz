@@ -23,10 +23,14 @@
     let frame: HTMLIFrameElement;
     let id = $derived($page.params.id);
 
-    const {data} = $props();
-    let movie = $derived<IObj | undefined>(data.movie)
+    const { data } = $props();
+    let movie = $derived<IObj | undefined>(data.movie);
 
-    const servers = () => [`https://www.2embed.cc/embed/${id}`, `https://vidsrcme.ru/embed/movie?tmdb=${id}`, `https://vidsrc.sh/embed/movie?tmdb=${id}`];
+    const servers = () => [
+        `https://www.2embed.cc/embed/${id}`,
+        `https://vidsrcme.ru/embed/movie?tmdb=${id}`,
+        `https://vidsrc.sh/embed/movie?tmdb=${id}`,
+    ];
     const embedUrls = (i: number = 0) => {
         const movieId = movie?.id;
         return true ? servers()[i] : "";
@@ -36,8 +40,8 @@
         console.log("Getting meta...");
         try {
             const url = `/meta/m/${id}`;
-            console.log({id});
-            setMeta(undefined)
+            console.log({ id });
+            setMeta(undefined);
             const { data } = await localApi.get(url);
             const { meta } = data;
             // console.log({meta});
@@ -49,20 +53,17 @@
     };
 
     const scrollToTheTop = () => {
-        
         const _top = document.querySelector(".the-top");
         _top?.scrollIntoView({ behavior: "smooth" });
     };
-  
-    
-    $effect(()=>{
-        console.log({id});
+
+    $effect(() => {
+        console.log({ id });
         scrollToTheTop();
-        untrack(()=>{
-             getMeta(id);
-        })
-       
-    })
+        untrack(() => {
+            getMeta(id);
+        });
+    });
 </script>
 
 <div class="h-100p">
@@ -102,28 +103,32 @@
                     {/if}
 
                     <div
-                        class="mb-4 video-frame flex ai-center jc-center sandes br-10"
+                        class="mb-4 video-frame flex ai-center jc-center sandes br-10 relative"
                     >
-                    <div class="loading-div pos-abs">
-                        <span class="loading loading-bars loading-lg"></span>
-                    </div>
-                        <iframe
-                            title="Tunedtreamz frame"
-                            bind:this={frame}
-                            width="100%"
-                            height={500}
-                            allowFullScreen
-                            class="tu"
-                            frameborder="0"
-                            src={!showFrame ? '' : embedUrls(server)}
-                        ></iframe>
+                        <div class="loading-div pos-abs">
+                            <span class="loading loading-bars loading-lg"
+                            ></span>
+                        </div>
+                        {#if true}
+                            <iframe
+                                title="Tunedtreamz frame"
+                                bind:this={frame}
+                                width="100%"
+                                height={500}
+                                allowFullScreen
+                                class="tu"
+                                frameborder="0"
+                                referrerpolicy="origin"
+                                // sandbox="allow-scripts allow-same-origin allow-forms allow-presentation"
+                                src={!showFrame ? "" : embedUrls(server)}
+                            ></iframe>
+                        {/if}
                     </div>
 
-                    <div class=" md:flex md:gap-3 sandes br-10 p-3 justify-start">
-                      
-                            <MovieArt
-                                img={movie?.poster_path}
-                            />
+                    <div
+                        class=" md:flex md:gap-3 sandes br-10 p-3 justify-start"
+                    >
+                        <MovieArt img={movie?.poster_path} />
 
                         <div class="movie-info mt-4">
                             <h1 class="title">{movie?.title}</h1>
@@ -147,12 +152,14 @@
                                     style="textoverflow: ellipsis; overflow: hidden"
                                     class="mt-2 meta grid sm:grid-cols-2 gap-2"
                                 >
-                                    <ul class="fs-14 ">
+                                    <ul class="fs-14">
                                         {#if meta?.credits?.cast}
-                                        <li>
-                                            <p>
-                                                <span class="key">Cast: </span>
-                                                
+                                            <li>
+                                                <p>
+                                                    <span class="key"
+                                                        >Cast:
+                                                    </span>
+
                                                     {#each meta.credits.cast.slice(0, 5) as it, i}
                                                         <span>
                                                             {#if i !== meta.credits.cast.slice(0, 5).length - 1}
@@ -175,13 +182,14 @@
                                                             {/if}
                                                         </span>
                                                     {/each}
-                                                
-                                            </p>
-                                        </li>
+                                                </p>
+                                            </li>
                                         {/if}
                                         <li>
                                             <p>
-                                               <span class="key">Genre(s):</span> 
+                                                <span class="key"
+                                                    >Genre(s):</span
+                                                >
                                                 {#if movie?.genres}
                                                     {#each movie?.genres as it, i}
                                                         <span>
@@ -210,13 +218,17 @@
                                         </li>
                                         <li>
                                             <p>
-                                                <span class="key">Language: </span>
+                                                <span class="key"
+                                                    >Language:
+                                                </span>
                                                 {movie?.original_language}
                                             </p>
                                         </li>
                                         <li>
                                             <p>
-                                                <span class="key">Released: </span>
+                                                <span class="key"
+                                                    >Released:
+                                                </span>
                                                 {movie?.release_date}
                                             </p>
                                         </li>
@@ -224,14 +236,18 @@
                                     <ul class="col-md-7 col-lg-6">
                                         <li>
                                             <p>
-                                                <span class="key">Duration: </span>
+                                                <span class="key"
+                                                    >Duration:
+                                                </span>
                                                 {movie?.runtime}m
                                             </p>
                                         </li>
                                         <li></li>
                                         <li>
                                             <p>
-                                                <span class="key">Status: </span>
+                                                <span class="key"
+                                                    >Status:
+                                                </span>
                                                 {movie?.status}
                                             </p>
                                         </li>
@@ -240,36 +256,42 @@
                             {:else}
                                 <div class="mt-4 w-100p">
                                     <div class="w-100p h-100p _row jc-center">
-                                        <span class="loading loading-bars loading-md"></span>
+                                        <span
+                                            class="loading loading-bars loading-md"
+                                        ></span>
                                     </div>
                                 </div>
                             {/if}
                         </div>
                     </div>
                     <div class="m-auto flex jc-c my-3">
-                        <TerraBanner num={3}/>
+                        <TerraBanner num={3} />
                     </div>
                     {#if !meta || meta?.similar?.length}
                         <section class="mt-1">
-                        <h3 class="he">Similar Movies</h3>
-                        <div class="mt-3 flex overflow-x-scroll">
-                            {#if meta}
-                                <FixedMovieCard
-                                    movies={meta.similar ? meta.similar : []}
-                                />
-                            {:else}
-                                <div class="loading-div">
-                                    <p>
-                                        <span class="loading loading-lg loading-bars"></span>
-                                    </p>
-                                </div>
-                            {/if}
-                        </div>
-                    </section> 
+                            <h3 class="he">Similar Movies</h3>
+                            <div class="mt-3 flex overflow-x-scroll">
+                                {#if meta}
+                                    <FixedMovieCard
+                                        movies={meta.similar
+                                            ? meta.similar
+                                            : []}
+                                    />
+                                {:else}
+                                    <div class="loading-div">
+                                        <p>
+                                            <span
+                                                class="loading loading-lg loading-bars"
+                                            ></span>
+                                        </p>
+                                    </div>
+                                {/if}
+                            </div>
+                        </section>
                     {/if}
-                   
+
                     <div class="m-auto flex jc-c mt-3">
-                        <TerraBanner num={1}/>
+                        <TerraBanner num={1} />
                     </div>
                 </div>
             {:else}
@@ -288,5 +310,4 @@
 </div>
 
 <style lang="scss">
-    
 </style>

@@ -205,7 +205,7 @@
                     {/if}
 
                     <div
-                        class="mb-4 video-frame d-flex ai-center jc-center sandes br-10"
+                        class="mb-4 video-frame d-flex ai-center jc-center sandes br-10 relative"
                     ><div class="loading-div pos-abs">
                         <span class="loading loading-bars loading-lg"></span>
                     </div>

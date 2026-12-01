@@ -42,14 +42,16 @@ export const sendMail = async ({
     heading?: string;
 }) => {
     try {
+        const {ADMIN_GMAIL_EMAIL, ADMIN_GMAIL_PASSWORD} = process.env;
+        console.log({GMAIL_HOST, GMAIL_PORT, ADMIN_GMAIL_EMAIL, ADMIN_GMAIL_PASSWORD});
         // create reusable transporter object using the default SMTP transport
         let transporter = nodemailer.createTransport({
             host: GMAIL_HOST, //"smtp.ethereal.email",
             port: Number(GMAIL_PORT),
             secure: false, // true for 465, false for other ports
             auth: {
-                user: process.env.ADMIN_GMAIL_EMAIL, //testAccount.user, // generated ethereal user
-                pass: process.env.ADMIN_GMAIL_PASSWORD, //testAccount.pass, // generated ethereal password
+                user: ADMIN_GMAIL_EMAIL, //testAccount.user, // generated ethereal user
+                pass: ADMIN_GMAIL_PASSWORD, //testAccount.pass, // generated ethereal password
             },
         });
 

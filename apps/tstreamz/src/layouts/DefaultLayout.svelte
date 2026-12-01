@@ -12,8 +12,6 @@
     import Navbar from "@/components/Navbar.svelte";
     import Sidebar from "@/components/Sidebar.svelte";
     import { page } from "$app/stores";
-    import PellerPopunder from "@/components/PellerPopunder.svelte";
-    import { enablePopunderAds } from "@/lib/constants";
 
     let { ready } = $derived(appStore);
     let { children } = $props();

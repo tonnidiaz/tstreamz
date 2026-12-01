@@ -131,10 +131,10 @@ const getStremingSiteLinks = async (url: string) => {
 
             const { data: html } = await _axios.get(href);
             const $$ = cheerio.load(html);
-
-            const embedUrl = $$("#show_adv_wrap iframe").attr("src");
-            if (!embedUrl) continue;
-
+            // console.log(html)
+            const iframe= $$("#show_adv_wrap iframe")
+            let embedUrl = iframe.attr("src") ?? iframe.attr("data-src") ?? iframe.attr("data-lazy-src");
+            if (!embedUrl) continue
             finalData.push({ label: txt, url: embedUrl });
         }
         return {links: finalData, info};
@@ -154,7 +154,7 @@ export const wweVideoScraper = async ({
     maxPages?: number;
     vidsPerPage?: number;
 }) => {
-    console.log({ side });
+    console.log({ side }); 
     if (side == "all" || !side) {
         const rawRes = await wweVideoScraper({
             side: "raw",

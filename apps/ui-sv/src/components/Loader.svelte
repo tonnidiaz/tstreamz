@@ -1,5 +1,5 @@
 <script lang="ts">
-    import {type HTMLAttributes } from "svelte/elements";
+    import type { HTMLAttributes } from "svelte/elements";
 
     interface IProps extends HTMLAttributes<any>{}
     let {children} : IProps = $props()
