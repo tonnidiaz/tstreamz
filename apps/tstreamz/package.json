@@ -37,6 +37,7 @@
 		"@material-design-icons/font": "^0.14.13",
 		"@repo/common": "^1.0.0",
 		"@repo/ui": "*",
+		"@repo/ui-sv": "workspace:^",
 		"@sveltejs/adapter-vercel": "^5.4.7",
 		"@tensorflow/tfjs": "^4.22.0",
 		"@tensorflow/tfjs-node": "^4.22.0",
