@@ -7,7 +7,7 @@ import path from "node:path";
 import { config, configDotenv } from "dotenv";
 import mongoose from "mongoose";
 import { handleErrs, randomInRange } from "../funcs";
-import { DEV } from "./consts";
+import { DEV, EMAIL_SKELETON } from "./consts";
 import bcryptjs from 'bcryptjs'
 
 configDotenv();
@@ -43,7 +43,7 @@ export const sendMail = async ({
 }) => {
     try {
         const {ADMIN_GMAIL_EMAIL, ADMIN_GMAIL_PASSWORD} = process.env;
-        console.log({GMAIL_HOST, GMAIL_PORT, ADMIN_GMAIL_EMAIL, ADMIN_GMAIL_PASSWORD});
+        // console.log({GMAIL_HOST, GMAIL_PORT, ADMIN_GMAIL_EMAIL, ADMIN_GMAIL_PASSWORD});
         // create reusable transporter object using the default SMTP transport
         let transporter = nodemailer.createTransport({
             host: GMAIL_HOST, //"smtp.ethereal.email",
@@ -62,12 +62,12 @@ export const sendMail = async ({
         // console.log({_dirname});
         let html = overrideBody
             ? body
-            : readFileSync(
+            : EMAIL_SKELETON/* readFileSync(
                   path.join(_dirname, "../../static/mj-email-skeleton.html"),
                   {
                       encoding: "utf-8",
                   }
-              );
+              ) */;
         if (!overrideBody) {
             // Replace {site, heading, name, body, email}
             const temp = (name: string) => `{%${name}%}`;
