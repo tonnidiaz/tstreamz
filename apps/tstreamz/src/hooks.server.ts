@@ -48,7 +48,7 @@ async function authMed(event: RequestEvent, res: any, strict: boolean = true) {
                 event.locals.user = user;
             }
         } catch (e) {
-            console.log("JWT ERR");
+            console.log("JWT ERR", e);
             handleErrs(e);
             if (strict) return tuErr(401, "Bad token");
         }
